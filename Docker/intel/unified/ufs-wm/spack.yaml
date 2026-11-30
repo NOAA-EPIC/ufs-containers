@@ -1,0 +1,32 @@
+# UFS Weather Model environment
+spack:
+  concretizer:
+    unify: when_possible
+
+  view: false
+  include: []
+
+  specs:
+  #- ufs-srw-app-env ^esmf@=8.8.0 ^crtm@=3.1.3
+  - ufs-weather-model-env ^esmf@=8.8.0 ^crtm@=3.1.3
+  #- crtm@3.1.3
+  - mapl@2.53.4 ^esmf@8.8.0
+  - esmf@=8.8.0
+  #- madis@4.5
+  #- scotch@7.0.10
+  #- nco@5.3.3 
+  #- cdo@2.5.2
+  #- prod-util@2.1.2
+  #- grib-util@1.4.0
+  #- py-python-dateutil@2.8.2
+  - fms +gfs_phys constants=GFS
+
+  packages:
+    # Turn on python variant for esmf
+    esmf:
+      require:
+      - +python
+    # Avoid duplicate builds of parallelio +pnetcdf and ~pnetcdf
+    parallelio:
+      require:
+      - +pnetcdf

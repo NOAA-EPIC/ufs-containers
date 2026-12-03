@@ -1,0 +1,38 @@
+# spack-stack hash: f28ee90
+# spack hash: 814f4371d6
+spack:
+  concretizer:
+    unify: when_possible
+
+  config:
+    install_tree:
+      root: $env/install
+  modules:
+    default:
+      roots:
+        lmod: $env/install/modulefiles
+
+  view: false
+  include:
+  - site
+  - common
+
+  specs:
+  - ufs-srw-app-env        ^esmf@=8.8.0 ^crtm@=3.1.3
+  - ufs-weather-model-env  ^esmf@=8.8.0 ^crtm@=3.1.3
+  - crtm@3.1.3
+  - mapl@2.53.4 ^esmf@8.8.0
+  - esmf@=8.8.0 snapshot=none
+  - madis@4.5
+  - sp@2.5.0
+  - scotch@7.0.10
+  - nco@5.3.3
+  - cdo@2.5.2
+  - prod-util@2.1.2
+  - grib-util@1.4.0
+  - py-python-dateutil@2.8.2
+
+  packages:
+    all:
+      prefer: ['%oneapi']
+      target: [x86_64]

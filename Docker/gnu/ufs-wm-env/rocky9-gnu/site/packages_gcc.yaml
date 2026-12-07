@@ -1,0 +1,18 @@
+packages:
+  all:
+    prefer:
+    - '%gcc'
+    providers:
+      mpi: [openmpi@4.1.6]
+  mpi:
+    require: [openmpi@4.1.6]
+  gcc:
+    externals:
+    - spec: gcc@13.3.1 languages:='c,c++,fortran'
+      prefix: /opt/rh/gcc-toolset-13/root/usr
+      extra_attributes:
+        compilers:
+          c: /opt/rh/gcc-toolset-13/root/usr/bin/gcc
+          cxx: /opt/rh/gcc-toolset-13/root/usr/bin/g++
+          fortran: /opt/rh/gcc-toolset-13/root/usr/bin/gfortran
+    buildable: false

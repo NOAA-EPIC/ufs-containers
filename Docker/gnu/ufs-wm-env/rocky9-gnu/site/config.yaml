@@ -1,0 +1,4 @@
+config:
+  build_jobs: 8
+  clean_stage: true
+

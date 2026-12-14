@@ -27,6 +27,7 @@ ${cmd} ${work_dir}/${intel_sandbox}/opt/intel/oneapi/oneapi-hpc-toolkit  ${work_
 ${cmd} ${work_dir}/${intel_sandbox}/opt/intel/oneapi/umf  ${work_dir}/${target_sandbox}/opt/intel/oneapi/.
 ${cmd} ${work_dir}/${intel_sandbox}/opt/intel/oneapi/compiler ${work_dir}/${target_sandbox}/opt/intel/oneapi/.
 ${cmd} ${work_dir}/${intel_sandbox}/opt/intel/oneapi/common ${work_dir}/${target_sandbox}/opt/intel/oneapi/.
+${cmd} ${work_dir}/${intel_sandbox}/opt/intel/oneapi/ccl  ${work_dir}/${target_sandbox}/opt/intel/oneapi/.
 ${cmd} ${work_dir}/${intel_sandbox}/opt/intel/oneapi/debugger ${work_dir}/${target_sandbox}/opt/intel/oneapi/.
 ${cmd} ${work_dir}/${intel_sandbox}/opt/intel/oneapi/dev-utilities ${work_dir}/${target_sandbox}/opt/intel/oneapi/.
 ${cmd} ${work_dir}/${intel_sandbox}/opt/intel/oneapi/dpl ${work_dir}/${target_sandbox}/opt/intel/oneapi/.

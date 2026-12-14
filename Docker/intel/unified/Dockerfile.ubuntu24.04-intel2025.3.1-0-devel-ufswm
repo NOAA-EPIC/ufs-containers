@@ -95,40 +95,40 @@ RUN git clone -b release/$ss_branch --recursive https://github.com/jcsda/spack-s
 
 # Set up modules
 WORKDIR /opt/spack-stack/spack-stack-$branch
-#RUN . ./setup.sh && spack env activate envs/ufs-wm-env && \
-#    source /usr/lmod/lmod/init/bash && \
-#    spack module lmod refresh -y && \
-#    spack stack setup-meta-modules && \
+RUN . ./setup.sh && spack env activate envs/ufs-wm-env && \
+    source /usr/lmod/lmod/init/bash && \
+    spack module lmod refresh -y && \
+    spack stack setup-meta-modules && \
     # Create Intel modulefiles
-#    /opt/intel/oneapi/modulefiles-setup.sh --output-dir=/opt/intel/oneapi/modulefiles && \
+    /opt/intel/oneapi/modulefiles-setup.sh --output-dir=/opt/intel/oneapi/modulefiles && \
     # Ensure the stack can be loaded
-#    module use /opt/intel/oneapi/modulefiles && \ 
-#    module use /opt/spack-stack/spack-stack-$branch/envs/ufs-wm-env/modules/Core && \
-#    module load stack-intel-oneapi-compilers stack-intel-oneapi-mpi && module list && \
+    module use /opt/intel/oneapi/modulefiles && \ 
+    module use /opt/spack-stack/spack-stack-$branch/envs/ufs-wm-env/modules/Core && \
+    module load stack-intel-oneapi-compilers stack-intel-oneapi-mpi && module list && \
     # Create hidden file to preload spack-stack when building from this docker image
-#    echo "source /usr/lmod/lmod/init/bash" > .spack-stack-env && \
-#    echo "module use /opt/intel/oneapi/modulefiles" >> .spack-stack-env && \
-#    echo "module use /opt/spack-stack/spack-stack-$branch/envs/ufs-wm-env/modules/Core" >> .spack-stack-env && \
-#    echo "module load stack-intel-oneapi-compilers" >> .spack-stack-env && \
-#    echo "module load stack-intel-oneapi-mpi" >> .spack-stack-env && \
-#    echo "Modules successfully installed!"
+    echo "source /usr/lmod/lmod/init/bash" > .spack-stack-env && \
+    echo "module use /opt/intel/oneapi/modulefiles" >> .spack-stack-env && \
+    echo "module use /opt/spack-stack/spack-stack-$branch/envs/ufs-wm-env/modules/Core" >> .spack-stack-env && \
+    echo "module load stack-intel-oneapi-compilers" >> .spack-stack-env && \
+    echo "module load stack-intel-oneapi-mpi" >> .spack-stack-env && \
+    echo "Modules successfully installed!"
 
 # Set environment variables 
-#ENV FI_PROVIDER_PATH=/opt/intel/oneapi/mpi/2021.17/opt/mpi/libfabric/lib/prov
-#ENV CC=/opt/intel/oneapi/compiler/2025.3/bin/icx
-#ENV CXX=/opt/intel/oneapi/compiler/2025.3/bin/icpx
-#ENV FC=/opt/intel/oneapi/compiler/2025.3/bin/ifx
-#ENV SHELL=/bin/bash
+ENV FI_PROVIDER_PATH=/opt/intel/oneapi/mpi/2021.17/opt/mpi/libfabric/lib/prov
+ENV CC=/opt/intel/oneapi/compiler/2025.3/bin/icx
+ENV CXX=/opt/intel/oneapi/compiler/2025.3/bin/icpx
+ENV FC=/opt/intel/oneapi/compiler/2025.3/bin/ifx
+ENV SHELL=/bin/bash
 
 # Modify bash env
-#RUN echo "source /opt/spack-stack/spack-stack-$branch/.spack-stack-env" > /etc/bash.bashrc && \
-#    echo "bind '\"\\e[A\": history-search-backward'" >> /etc/bash.bashrc && \
-#    echo "bind '\"\\e[B\": history-search-forward'" >> /etc/bash.bashrc && \
-#    echo "/bin/bash --init-file /etc/bash.bashrc" >> /bin/mybash && \
+RUN echo "source /opt/spack-stack/spack-stack-$branch/.spack-stack-env" > /etc/bash.bashrc && \
+    echo "bind '\"\\e[A\": history-search-backward'" >> /etc/bash.bashrc && \
+    echo "bind '\"\\e[B\": history-search-forward'" >> /etc/bash.bashrc && \
+    echo "/bin/bash --init-file /etc/bash.bashrc" >> /bin/mybash && \
     # Remove extra Intel dirs
-#    cd /opt/intel/oneapi/ && \
-#    mv compiler/ mpi/ umf/ tbb/ modulefiles/ ../ && \
-#    rm -rf * && \
-#    mv ../compiler ../mpi ../umf ../tbb ../modulefiles .
+    cd /opt/intel/oneapi/ && \
+    mv compiler/ mpi/ umf/ tbb/ modulefiles/ ../ && \
+    rm -rf * && \
+    mv ../compiler ../mpi ../umf ../tbb ../modulefiles .
 
 CMD ["/bin/bash"]

@@ -30,3 +30,6 @@ spack:
     parallelio:
       require:
       - +pnetcdf
+    netcdf-c:
+      require:
+      - +shared
